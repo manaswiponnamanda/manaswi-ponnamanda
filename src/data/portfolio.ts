@@ -4,12 +4,12 @@
  */
 
 export const profile = {
-  name: "[Your Name]",
+  name: "Ponnamanda Manaswi",
   role: "BCA Student · Aspiring Software Developer",
   goal: "My goal is to begin my career as a software developer, building reliable, user-friendly applications while continuously growing my skills.",
   // Put your photo in the public folder (e.g. public/profile.jpg) and set photo: "/profile.jpg"
   photo: "",
-  location: "[Your City, Country]",
+  location: "Mutyalapalli, Mogalthur Mandal, West Godavari, Andhra Pradesh, India",
   resumeUrl: "#contact",
 };
 
@@ -20,30 +20,30 @@ export const about = {
     "I am a quick learner who is always curious about new tools and technologies, and I am looking for an opportunity to apply my skills in a professional software development environment.",
   ],
   highlights: [
-    { value: "[0]+", label: "Projects completed" },
-    { value: "7", label: "Technical skills" },
-    { value: "[20XX]", label: "Graduation year" },
+    { value: "1", label: "Project completed" },
+    { value: "8", label: "Technical skills" },
+    { value: "2028", label: "Graduation year" },
   ],
 };
 
 export const education = [
   {
     degree: "Bachelor of Computer Applications (BCA)",
-    institution: "[Your College / University Name]",
-    period: "[20XX] – [20XX]",
+    institution: "B.V. Raju College, Bhimavaram",
+    period: "[20XX] – 2028",
     score: "CGPA / Percentage: [__]",
     details: "Core subjects: programming, data structures, DBMS, web technologies and software engineering.",
   },
   {
     degree: "Intermediate (Class XII)",
-    institution: "[Your Junior College Name]",
+    institution: "Sri Chaitanya Junior College, Bhimavaram",
     period: "[20XX] – [20XX]",
     score: "Percentage: [__]%",
     details: "Stream: [Your Stream / Group]",
   },
   {
     degree: "SSC (Class X)",
-    institution: "[Your School Name]",
+    institution: "S B M Z P P High School, Mutyalapalli",
     period: "[20XX]",
     score: "Percentage / GPA: [__]",
     details: "Board: [Your Board Name]",
@@ -59,39 +59,16 @@ export const technicalSkills = [
   { name: "SQL", level: 75 },
   { name: "DBMS", level: 70 },
   { name: "MS Excel", level: 80 },
+  { name: "Python", level: 70 },
 ];
 
 export const projects = [
-  {
-    title: "[Project Title 1]",
-    type: "Academic",
-    description:
-      "[Describe your academic project: what problem it solves, what it does and your role in building it. Example: a Student Management System to store and manage student records.]",
-    tech: ["Java", "SQL", "DBMS"],
-    link: "",
-  },
-  {
-    title: "[Project Title 2]",
-    type: "Academic",
-    description:
-      "[Describe your second academic project. Example: a Library Management program with menu-driven options to issue, return and search books.]",
-    tech: ["C Programming"],
-    link: "",
-  },
   {
     title: "Personal Portfolio Website",
     type: "Personal",
     description:
       "A responsive personal website presenting my education, skills and projects, with smooth scrolling and animations.",
     tech: ["HTML", "CSS", "JavaScript"],
-    link: "",
-  },
-  {
-    title: "[Project Title 4]",
-    type: "Personal",
-    description:
-      "[Describe a personal project. Example: an Excel dashboard that tracks monthly expenses using formulas, charts and pivot tables.]",
-    tech: ["MS Excel"],
     link: "",
   },
 ];
@@ -110,7 +87,10 @@ export const hobbies = [
 ];
 
 export const contact = {
-  email: "[your.email@example.com]",
-  linkedin: { label: "linkedin.com/in/[your-profile]", url: "https://www.linkedin.com/" },
-  github: { label: "github.com/[your-username]", url: "https://github.com/" },
+  email: "manaswi594@gmail.com",
+  linkedin: {
+    label: "linkedin.com/in/manaswi-ponnamanda-52348a389",
+    url: "https://www.linkedin.com/in/manaswi-ponnamanda-52348a389",
+  },
+  github: { label: "github.com/manaswiponnamanda", url: "https://github.com/manaswiponnamanda" },
 };

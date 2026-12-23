@@ -32,9 +32,9 @@ import {
   technicalSkills,
 } from "@/data/portfolio";
 
-const title = "Student Portfolio — BCA Student & Aspiring Software Developer";
+const title = `${profile.name} — BCA Student & Aspiring Software Developer`;
 const description =
-  "Portfolio of a BCA student and aspiring software developer: education, technical skills, projects and contact details.";
+  `Portfolio of ${profile.name}, a BCA student and aspiring software developer: education, technical skills, projects and contact details.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
