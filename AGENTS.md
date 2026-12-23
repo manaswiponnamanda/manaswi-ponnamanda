@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio content
+- All portfolio text (profile, education, skills, projects, contact) lives in `src/data/portfolio.ts`; pages render from it and never hard-code content. Why: the owner must be able to customise details in one place.
