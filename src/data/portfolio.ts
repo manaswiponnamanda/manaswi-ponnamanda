@@ -7,8 +7,6 @@ export const profile = {
   name: "Ponnamanda Manaswi",
   role: "BCA Student · Aspiring Software Developer",
   goal: "My goal is to begin my career as a software developer, building reliable, user-friendly applications while continuously growing my skills.",
-  // Put your photo in the public folder (e.g. public/profile.jpg) and set photo: "/profile.jpg"
-  photo: "",
   location: "Mutyalapalli, Mogalthur Mandal, West Godavari, Andhra Pradesh, India",
   resumeUrl: "#contact",
 };

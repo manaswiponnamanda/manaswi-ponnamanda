@@ -13,7 +13,6 @@ import {
   Palette,
   School,
   Shuffle,
-  User,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -119,7 +118,7 @@ function Index() {
             aria-hidden="true"
             className="absolute -bottom-32 -left-24 size-96 rounded-full bg-primary/15 blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.15fr_1fr]">
+          <div className="relative mx-auto max-w-3xl px-5 text-center">
             <Reveal>
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-1.5 text-sm font-medium text-secondary-foreground">
                 <span className="size-2 rounded-full bg-brand" />
@@ -131,14 +130,14 @@ function Index() {
               <p className="mt-4 font-display text-lg font-medium text-secondary-foreground sm:text-xl">
                 {profile.role}
               </p>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {profile.goal}
               </p>
-              <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPin className="size-4 shrink-0 text-primary" />
+              <p className="mt-5 flex items-start justify-center gap-2 text-sm text-muted-foreground">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                 {profile.location}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a
                   href="#projects"
                   className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lift transition-transform duration-300 hover:-translate-y-0.5"
@@ -152,32 +151,6 @@ function Index() {
                 >
                   Contact Me
                 </a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={150} className="mx-auto w-full max-w-xs md:max-w-sm">
-              <div className="float-slow relative">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-brand opacity-25"
-                />
-                <div className="relative aspect-square overflow-hidden rounded-[2.5rem] border-4 border-card bg-lavender shadow-lift">
-                  {profile.photo ? (
-                    <img
-                      src={profile.photo}
-                      alt={`Portrait of ${profile.name}`}
-                      fetchPriority="high"
-                      className="size-full object-cover"
-                    />
-                  ) : (
-                    <div className="grid size-full place-items-center text-lavender-strong">
-                      <div className="text-center">
-                        <User className="mx-auto size-24" strokeWidth={1.2} />
-                        <p className="mt-2 text-sm font-medium">Your photo here</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
               </div>
             </Reveal>
           </div>
