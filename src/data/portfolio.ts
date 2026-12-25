@@ -75,10 +75,10 @@ export const projects = [
 ];
 
 export const softSkills = [
-  { name: "Communication", description: "Explaining ideas clearly, in writing and in conversation." },
-  { name: "Teamwork", description: "Working well with others towards a shared goal." },
-  { name: "Flexibility", description: "Adapting quickly to new tasks, tools and situations." },
-  { name: "Active Listening", description: "Understanding requirements and feedback before acting." },
+  { name: "Communication", description: "Expressing ideas clearly through speaking and writing." },
+  { name: "Teamwork", description: "Working effectively with others to achieve common goals." },
+  { name: "Flexibility", description: "Adapting to new tasks, challenges, and situations." },
+  { name: "Active Listening", description: "Understanding others carefully and paying attention to their ideas and feedback." },
 ];
 
 export const hobbies = [
