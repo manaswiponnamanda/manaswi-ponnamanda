@@ -211,18 +211,28 @@ function Index() {
               <Reveal key={s.name} delay={i * 60} className={cardClass}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-base font-semibold">{s.name}</h3>
-                  <span className="text-sm font-semibold text-primary">{s.level}%</span>
+                  {typeof s.level === "number" ? (
+                    <span className="text-sm font-semibold text-primary">{s.level}%</span>
+                  ) : (
+                    <span className="shrink-0 rounded-full bg-secondary px-3 py-0.5 text-xs font-semibold text-secondary-foreground">
+                      {s.level}
+                    </span>
+                  )}
                 </div>
-                <div
-                  role="progressbar"
-                  aria-label={s.name}
-                  aria-valuenow={s.level}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  className="mt-4 h-2.5 overflow-hidden rounded-full bg-secondary"
-                >
-                  <div className="skill-bar h-full rounded-full bg-brand" style={{ width: `${s.level}%` }} />
-                </div>
+                {typeof s.level === "number" ? (
+                  <div
+                    role="progressbar"
+                    aria-label={s.name}
+                    aria-valuenow={s.level}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="mt-4 h-2.5 overflow-hidden rounded-full bg-secondary"
+                  >
+                    <div className="skill-bar h-full rounded-full bg-brand" style={{ width: `${s.level}%` }} />
+                  </div>
+                ) : (
+                  <p className="mt-3 text-xs leading-4 text-muted-foreground">Currently learning</p>
+                )}
               </Reveal>
             ))}
           </div>

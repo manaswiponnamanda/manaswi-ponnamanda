@@ -49,8 +49,9 @@ export const education = [
   },
 ];
 
-// level is a percentage (0–100) that sets the length of the skill bar
-export const technicalSkills = [
+// level is either a percentage (0–100) that sets the length of the skill bar,
+// or a word such as "Beginner" that is shown as a label instead of a bar
+export const technicalSkills: { name: string; level: number | string }[] = [
   { name: "C Programming", level: 80 },
   { name: "Java", level: 75 },
   { name: "HTML", level: 90 },
@@ -58,7 +59,7 @@ export const technicalSkills = [
   { name: "SQL", level: 75 },
   { name: "DBMS", level: 70 },
   { name: "MS Excel", level: 80 },
-  { name: "Python", level: 70 },
+  { name: "Python", level: "Beginner" },
 ];
 
 export const projects = [
