@@ -12,10 +12,11 @@ export const profile = {
 };
 
 export const about = {
+  heading: "Passionate About Programming and Technology",
   paragraphs: [
-    "I am a Bachelor of Computer Applications (BCA) student with a strong interest in programming and technology. I enjoy understanding how software works and turning ideas into working programs.",
-    "Through my coursework and personal practice I have built a solid foundation in C, Java, web technologies and databases. I like solving problems step by step and writing clean, organised code.",
-    "I am a quick learner who is always curious about new tools and technologies, and I am looking for an opportunity to apply my skills in a professional software development environment.",
+    "I am a Bachelor of Computer Applications (BCA) student with an interest in programming and software development. I have basic knowledge of C, Java, HTML, CSS, SQL, DBMS, and MS Excel.",
+    "I enjoy learning new technologies, improving my technical skills, and solving problems. I am also currently learning Python to expand my programming knowledge.",
+    "I am a quick learner, adaptable, and interested in gaining practical experience through internships and real-world projects. My goal is to grow as a software developer and build useful applications.",
   ],
   highlights: [
     { value: "1", label: "Project completed" },

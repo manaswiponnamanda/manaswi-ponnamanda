@@ -157,7 +157,7 @@ function Index() {
         </section>
 
         {/* 2. ABOUT */}
-        <Section id="about" eyebrow="About Me" heading="Passionate about programming and technology">
+        <Section id="about" eyebrow="About Me" heading={about.heading}>
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <Reveal className="space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               {about.paragraphs.map((p) => (
