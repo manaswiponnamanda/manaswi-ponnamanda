@@ -133,8 +133,8 @@ function Index() {
               <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {profile.goal}
               </p>
-              <p className="mt-5 flex items-start justify-center gap-2 text-sm text-muted-foreground">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
+              <p className="mt-5 text-sm text-muted-foreground">
+                <MapPin className="mr-1.5 inline size-4 -translate-y-px text-primary" />
                 {profile.location}
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
