@@ -188,13 +188,15 @@ function Index() {
                   <Reveal delay={i * 100} className={cardClass}>
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="min-w-0 text-lg font-semibold sm:text-xl">{e.degree}</h3>
-                      <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
-                        {e.period}
-                      </span>
+                      {e.period && (
+                        <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+                          {e.period}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-1 font-medium text-primary">{e.institution}</p>
-                    <p className="mt-3 text-sm text-muted-foreground">{e.details}</p>
-                    <p className="mt-2 text-sm font-medium">{e.score}</p>
+                    {e.details && <p className="mt-3 text-sm text-muted-foreground">{e.details}</p>}
+                    <p className="mt-3 text-base font-semibold">{e.score}</p>
                   </Reveal>
                 </li>
               );

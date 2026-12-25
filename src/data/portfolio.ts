@@ -24,27 +24,28 @@ export const about = {
   ],
 };
 
+// Leave period or details as "" to hide them on the card
 export const education = [
   {
     degree: "Bachelor of Computer Applications (BCA)",
     institution: "B.V. Raju College, Bhimavaram",
-    period: "[20XX] – 2028",
-    score: "CGPA / Percentage: [__]",
-    details: "Core subjects: programming, data structures, DBMS, web technologies and software engineering.",
+    period: "Graduating 2028",
+    score: "CGPA: 8.37",
+    details: "",
   },
   {
     degree: "Intermediate (Class XII)",
     institution: "Sri Chaitanya Junior College, Bhimavaram",
-    period: "[20XX] – [20XX]",
-    score: "Percentage: [__]%",
-    details: "Stream: [Your Stream / Group]",
+    period: "",
+    score: "Percentage: 66.60%",
+    details: "",
   },
   {
     degree: "SSC (Class X)",
     institution: "S B M Z P P High School, Mutyalapalli",
-    period: "[20XX]",
-    score: "Percentage / GPA: [__]",
-    details: "Board: [Your Board Name]",
+    period: "",
+    score: "Percentage: 60.67%",
+    details: "",
   },
 ];
 
