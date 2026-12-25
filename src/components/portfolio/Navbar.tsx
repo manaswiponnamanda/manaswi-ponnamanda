@@ -33,12 +33,32 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu with Escape, or when the screen grows to the desktop layout
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-border bg-background/85 shadow-soft backdrop-blur-md"
-          : "bg-transparent"
+        open
+          ? "border-b border-border bg-background shadow-lift"
+          : scrolled
+            ? "border-b border-border bg-background/85 shadow-soft backdrop-blur-md"
+            : "bg-transparent"
       }`}
     >
       <nav
@@ -74,6 +94,7 @@ export function Navbar() {
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
           className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-card text-foreground lg:hidden"
         >
@@ -82,12 +103,16 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul className="mx-auto grid max-w-6xl gap-1 px-5 pb-4 sm:grid-cols-2 lg:hidden">
+        <ul
+          id="mobile-menu"
+          className="mx-auto grid max-h-[calc(100dvh-4rem)] max-w-6xl gap-1 overflow-y-auto px-5 pb-4 sm:grid-cols-2 lg:hidden"
+        >
           {sections.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
                 onClick={() => setOpen(false)}
+                aria-current={active === s.id ? "true" : undefined}
                 className={`block rounded-xl px-4 py-3 text-sm font-medium ${
                   active === s.id
                     ? "bg-secondary text-secondary-foreground"

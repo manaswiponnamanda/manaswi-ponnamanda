@@ -16,7 +16,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Reveal } from "@/components/portfolio/Reveal";
@@ -74,18 +74,21 @@ function Section({
   eyebrow,
   heading,
   tinted = false,
+  compact = false,
   children,
 }: {
   id: string;
   eyebrow: string;
   heading: string;
   tinted?: boolean;
+  /** Less space under the heading, for sections that start with a line of text */
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
     <section id={id} className={`py-20 sm:py-24 ${tinted ? "bg-surface" : ""}`}>
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="mb-12 max-w-2xl">
+        <Reveal className={`max-w-2xl ${compact ? "mb-5" : "mb-12"}`}>
           <p className="mb-3 inline-block rounded-full bg-lavender px-3 py-1 text-xs font-semibold tracking-widest text-accent-foreground uppercase">
             {eyebrow}
           </p>
@@ -322,29 +325,41 @@ function Index() {
         </Section>
 
         {/* 8. CONTACT */}
-        <Section id="contact" eyebrow="Contact" heading="Let's get in touch">
+        <Section id="contact" eyebrow="Contact" heading="Let's get in touch" compact>
           <Reveal className="mb-8 max-w-2xl text-base text-muted-foreground sm:text-lg">
             I'm open to internships, entry-level opportunities and collaborations. Reach out through
             any of the links below.
           </Reveal>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-3">
             {[
               { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: <Mail className="size-6" />, external: false },
               { label: "LinkedIn", value: contact.linkedin.label, href: contact.linkedin.url, icon: <LinkedinIcon className="size-6" />, external: true },
               { label: "GitHub", value: contact.github.label, href: contact.github.url, icon: <GithubIcon className="size-6" />, external: true },
             ].map((c, i) => (
-              <Reveal key={c.label} delay={i * 80}>
+              <Reveal key={c.label} delay={i * 80} className="min-w-0">
                 <a
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className={`${cardClass} group flex items-center gap-4`}
+                  className={`${cardClass} group flex h-full items-center gap-4`}
                 >
                   <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand text-primary-foreground">
                     {c.icon}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm text-muted-foreground">{c.label}</span>
-                    <span className="block truncate font-semibold">{c.value}</span>
+                    <span className="block text-sm leading-snug font-semibold [overflow-wrap:anywhere] sm:text-base lg:text-sm">
+                      {/* long links may wrap after a slash rather than mid-word */}
+                      {c.value.split("/").map((part, n) => (
+                        <Fragment key={n}>
+                          {n > 0 && (
+                            <>
+                              /<wbr />
+                            </>
+                          )}
+                          {part}
+                        </Fragment>
+                      ))}
+                    </span>
                   </span>
                   <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                 </a>
